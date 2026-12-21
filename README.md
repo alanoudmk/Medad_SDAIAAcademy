@@ -7,7 +7,6 @@
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
 ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-003366)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 
 
 ## 1. Project Overview
