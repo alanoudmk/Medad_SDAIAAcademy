@@ -204,56 +204,10 @@ No GPU, Docker, API keys, paid subscription, or external dataset is required. Ex
 
 ## 12. Results & Validation
 
-The following reference values are used to verify the implementation against the workshop requirements.
-
-Actual execution results will be documented progressively as each stage is completed.
-
-### Day 1 — Bronze & ETL/ELT
-
-| Validation Metric | Expected | Actual |
-|---|---:|---|
-| Initial source arrivals | 12 | Pending verification |
-| Bronze records | 12 | Pending verification |
-| Distinct qualifying orders | 3 | Pending verification |
-| ETL result | O1, O2, O3 | Pending verification |
-| ELT result | O1, O2, O3 | Pending verification |
-| Storage persistence | Pass | Pending verification |
-
-Evidence: [Notebook — Day 1](notebooks/Madad.ipynb), Bronze ingestion and ETL/ELT validation cells.
-
-### Day 2 — Data Quality & Publishing
-
-| Validation Metric | Expected | Actual |
-|---|---:|---|
-| Bronze arrivals | 12 | Pending |
-| Unique valid Silver events | 9 | Pending |
-| Quarantined records | 2 | Pending |
-| Identical replays | 1 | Pending |
-| Gold rows | 5 | Pending |
-| Publishing rejection test | Pass | Pending |
-| Targeted recovery test | Pass | Pending |
-
-Evidence: [Notebook — Day 2](notebooks/Madad.ipynb), data quality, Gold publishing, and recovery cells.
-
-### Day 3 — Streaming & Reconciliation
-
-| Validation Metric | Expected | Actual |
-|---|---:|---|
-| Total Bronze arrivals | 17 | Pending |
-| Unique valid Silver events | 12 | Pending |
-| Quarantined records | 3 | Pending |
-| Identical replays | 2 | Pending |
-| Gold rows | 5 | Pending |
-| New arrivals after checkpoint replay | 0 | Pending |
-| Batch/streaming reconciliation | Pass | Pending |
-
-Evidence: [Notebook — Day 3](notebooks/Madad.ipynb), streaming, reconciliation, and final quality report cells.
-
-### Technical Self-Check
-
 The final technical self-check will be executed after completing all three implementation stages.
 
 The actual generated report will be retained in the notebook without modifying its results.
+
 
 ## 13. Learning Outcomes
 
@@ -272,16 +226,16 @@ Through this project, I aim to develop practical experience in:
 
 **Alanoud Almakadi**
 
-Artificial Intelligence | Data Engineering | Digital Business Solutions
-
 - GitHub: [alanoudmk](https://github.com/alanoudmk)
 - LinkedIn: [Alanoud Almakadi](https://www.linkedin.com/in/alanoud-almakadi/)
+
 
 ### Training Program
 
 **Modern Data Engineering for AI Systems**
 
 - Institution: [SDAIA Academy](https://github.com/SDAIAAcademy)
+- Institution GitHub: 'https://github.com/SDAIAAcademy'
 - Teaching Reference: AE-306
 - Workshop Instructor: Meaad Saad Al-Marri
 - Program Dates: 20–24 December 2026
