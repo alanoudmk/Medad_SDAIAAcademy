@@ -401,7 +401,7 @@ Through this project, I developed practical experience in:
 - Institution GitHub: 'https://github.com/SDAIAAcademy'
 - Teaching Reference: AE-306
 - Workshop Instructor: Meaad Saad Al-Marri
-- Program Dates: 20–24 December 2026
+- Program Dates: 20–22 December 2026
 
 
 ### Attribution
