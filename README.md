@@ -33,6 +33,11 @@ However, incoming data may contain:
 
 These challenges can lead to inaccurate reporting, unreliable analytics, and data leakage in future machine learning applications.Madad addresses these by preserving raw evidence, validating incoming events, and generating reliable point-in-time order snapshots.
 
+### Core Business Question
+
+- At 09:00 UTC, what did we actually know about each eligible order?
+- The objective is to provide the fulfilment team with a reliable view of order status at the decision cutoff, while preparing trustworthy point-in-time features for future shipment delay prediction.
+
 ## 3. Target Beneficiaries
 
 | Beneficiary | Value Delivered |
@@ -55,6 +60,13 @@ These challenges can lead to inaccurate reporting, unreliable analytics, and dat
 - Protect published data through quality gates and recovery.
 - Verify consistency between batch and streaming pipelines.
 - Maintain reproducibility and technical documentation.
+
+### Project Scope
+
+- This project covers the design, implementation, validation, and reconciliation of a local Mini-Lakehouse using synthetic order fulfilment data.
+- The deliverable is a reliable data engineering pipeline that supports downstream analytics and future AI applications.
+- The project does not include training a machine learning model, developing a user interface, or deploying a production system.
+
 
 ## 5. System Architecture
 
@@ -180,6 +192,26 @@ Events arriving exactly at or after the cutoff are excluded from that snapshot, 
 
 This ensures that downstream analytics and future AI models use only information that was genuinely available at the decision time.
 
+### Snapshot Grain and Eligibility
+
+- Each Gold row represents one eligible order per snapshot date.
+
+The composite key is:
+
+`snapshot_day + order_id`
+
+An order is eligible if it was created on the snapshot date and its creation event was known strictly before the cutoff.
+
+The generated features include:
+
+- Warehouse label.
+- Order age in minutes.
+- Known event count.
+- Shipment status.
+- Delivery status.
+
+This ensures consistent feature granularity and prevents duplicate order-level snapshots.
+
 ## 10. Repository Structure
 
 ```text
@@ -195,12 +227,29 @@ The notebook contains the cumulative implementation, technical explanations, exe
 
 ### Prerequisites
 
-- Google Colab account.
+- Google Colab.
 - Internet connection for initial dependency installation.
 - CPU runtime.
 - Java 17 or 21, configured through the notebook setup.
 
-No GPU, Docker, API keys, paid subscription, or external dataset is required. Execute the notebook sequentially from Setup to Day 3 in a fresh runtime to reproduce the complete pipeline.
+No GPU, Docker, API keys, paid subscription, or external dataset is required.
+
+### Clean-run Instructions
+
+1. Open [Madad.ipynb](notebooks/Madad.ipynb).
+2. Open the notebook in Google Colab.
+3. Start a fresh CPU runtime.
+4. Execute the Setup cells.
+5. Execute Day 1 — Land the Data.
+6. Execute Day 2 — Validate, Publish & Recover.
+7. Execute Day 3 — Stream & Verify.
+8. Execute the Technical Self-Check.
+9. Review the generated quality report and validation outputs.
+
+- All stages must be executed sequentially within the same runtime.
+- A full Colab runtime reset may remove temporary Delta tables and streaming checkpoints. If this occurs, rerun the notebook from Setup.
+- The synthetic dataset is generated automatically by the notebook.
+
 
 ## 12. Results & Validation
 
@@ -208,10 +257,43 @@ The final technical self-check will be executed after completing all three imple
 
 The actual generated report will be retained in the notebook without modifying its results.
 
+## 13. Key Engineering Decisions
 
-## 13. Learning Outcomes
+### Why is a replay not a second event?
 
-Through this project, I aim to develop practical experience in:
+A replay represents another arrival of an existing business event, rather than a new business action.
+
+For example, A16 repeats event E04 without changing its business fields.
+
+Counting both arrivals as separate events would inflate event counts and produce misleading order features.
+
+Therefore, both arrivals are preserved in Bronze, while only one trusted event is retained in Silver. The repeated arrival is recorded in Replay Audit.
+
+### Why is E15 absent from the 09:00 feature row?
+
+E15 occurred before 09:00 UTC but arrived after the snapshot cutoff.
+
+Although it satisfies the data contract and belongs in Silver, it was not available to the system at the original decision time.
+
+Including it in the 09:00 Gold snapshot would introduce data leakage.
+
+This distinction ensures that the generated features represent what was genuinely known at the decision cutoff.
+
+## 14. Project Limitations
+
+- The project uses a small synthetic dataset rather than real production data.
+- Streaming is simulated through local JSONL file drops, not a production message broker.
+- The implementation runs in a local Google Colab CPU environment.
+- Delta tables and streaming checkpoints are stored in temporary runtime storage.
+- Execution times are local observations, not production performance benchmarks.
+- The project does not demonstrate production scalability, infrastructure costs, or real-time SLA compliance.
+- Bronze ingestion intentionally does not use a watermark to preserve all raw arrivals for auditing.
+- The project prepares AI-ready features but does not train or evaluate a machine learning model.
+
+  
+## 15. Learning Outcomes
+
+Through this project, I developed practical experience in:
 
 - Modern data engineering architecture.
 - Batch and incremental data processing.
@@ -222,7 +304,7 @@ Through this project, I aim to develop practical experience in:
 - Reproducible development and version control.
 
 
-## 14. Author & Acknowledgements
+## 16. Author & Acknowledgements
 
 **Alanoud Almakadi**
 
